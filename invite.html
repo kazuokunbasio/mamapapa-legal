@@ -32,6 +32,8 @@ a.main { background: #5E7F5C; color: #fff; }
 <p id="ng" hidden>招待リンクが途中で切れているようです。届いたリンクをもう一度押すか、送り直してもらってください。</p>
 <script>
 // 招待リンクは # のうしろに入っていて、このサイトのサーバーには送られない。
+// 開いたまま別の招待を押されたら、前の招待を残さず読み直す。
+addEventListener('hashchange', function () { location.reload(); });
 var packed = location.hash.slice(1), ok = false;
 try {
   var u = new URL(decodeURIComponent(packed));
