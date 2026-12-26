@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>ままぱぱの招待</title>
+<meta property="og:title" content="ままぱぱの招待">
+<meta property="og:description" content="妊娠中の記録と写真を、いっしょに見るための招待です。">
+<style>
+:root { color-scheme: light; }
+body { font-family: -apple-system, "Hiragino Sans", sans-serif; max-width: 480px; margin: 0 auto; padding: 40px 24px; line-height: 1.8; color: #2c2c28; background: #FBF8F1; text-align: center; }
+h1 { font-size: 1.6rem; color: #5E7F5C; margin-bottom: .2em; }
+a.btn, button.btn { display: block; box-sizing: border-box; width: 100%; margin: 14px 0; padding: 16px; border-radius: 16px; font: inherit; font-weight: 600; text-decoration: none; border: 1px solid #5E7F5C; color: #5E7F5C; background: #fff; }
+a.main { background: #5E7F5C; color: #fff; }
+.note { font-size: .9rem; color: #6B6B63; text-align: left; margin-top: 28px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<h1>ままぱぱの招待</h1>
+<div id="ok" hidden>
+<p>妊娠中の記録や写真を、いっしょに見るための招待が届いています。</p>
+<a class="btn" href="https://apps.apple.com/jp/app/id6845324638">1. アプリを入れる</a>
+<a class="btn main" id="join">2. アプリで参加する</a>
+<p class="note">すでに「ままぱぱ」が入っている方は、2だけで大丈夫です。アプリを入れたあとは、この画面に戻って2を押してください。</p>
+<p class="note">うまく開かないときは、下のボタンで招待をコピーし、ままぱぱの「招待を受け取る」に貼り付けてください。</p>
+<button class="btn" id="copy" type="button">招待をコピーする</button>
+<p class="note">iPhoneのアプリです。iCloudにサインインしている必要があります。</p>
+</div>
+<p id="ng" hidden>招待リンクが途中で切れているようです。届いたリンクをもう一度押すか、送り直してもらってください。</p>
+<script>
+// 招待リンクは # のうしろに入っていて、このサイトのサーバーには送られない。
+var packed = location.hash.slice(1), ok = false;
+try {
+  var u = new URL(decodeURIComponent(packed));
+  ok = u.protocol === 'https:' && /(^|\.)icloud\.com$/.test(u.hostname) && u.pathname.indexOf('/share/') >= 0;
+} catch (e) {}
+document.getElementById(ok ? 'ok' : 'ng').hidden = false;
+if (ok) {
+  document.getElementById('join').href = 'mamapapa://join#' + packed;
+  document.getElementById('copy').onclick = function () {
+    var b = this, text = location.href;
+    function done() { b.textContent = 'コピーしました'; }
+    function old() {
+      var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+      var r = document.execCommand('copy'); t.remove(); if (r) done(); else b.textContent = 'コピーできませんでした';
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, old); else old();
+  };
+}
+</script>
+</body>
+</html>
